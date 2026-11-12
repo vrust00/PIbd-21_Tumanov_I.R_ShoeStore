@@ -1,4 +1,4 @@
-﻿using Unity;
+using Unity;
 
 namespace ShoeStore.Forms
 {
@@ -12,25 +12,64 @@ namespace ShoeStore.Forms
             _container = container ?? throw new ArgumentNullException(nameof(container));
         }
 
-        private void ПроизводителиToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ManufacturersToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // Пример вызова формы списка производителей
-            // _container.Resolve<FormManufacturers>().ShowDialog();
+            try
+            {
+                _container.Resolve<FormManufacturers>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
-        private void ОбувьToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ShoesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // _container.Resolve<FormShoes>().ShowDialog();
+            try
+            {
+                _container.Resolve<FormShoes>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
-        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        private void EmployeesToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            try
+            {
+                _container.Resolve<FormEmployees>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
-        private void справочникиToolStripMenuItem_Click(object sender, EventArgs e)
+        private void ShoeArrivalsToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            try
+            {
+                _container.Resolve<FormShoeArrivals>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
 
+        private void ShoeSalesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                _container.Resolve<FormShoeSales>().ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ошибка при загрузке", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

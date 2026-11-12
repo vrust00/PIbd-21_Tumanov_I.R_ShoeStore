@@ -1,9 +1,4 @@
-﻿using ShoeStore.Entities.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ShoeStore.Entities.Enums;
 
 namespace ShoeStore.Entities
 {
@@ -11,7 +6,7 @@ namespace ShoeStore.Entities
     {
         public int Id { get; private set; }
         public int ManufacturerId { get; private set; }
-        public string Name { get;    private set; } = string.Empty;
+        public string Name { get; private set; } = string.Empty;
         public decimal Price { get; private set; }
         public ShoeCategory Category { get; private set; }
 

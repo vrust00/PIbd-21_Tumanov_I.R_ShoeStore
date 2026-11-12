@@ -1,15 +1,18 @@
-﻿using ShoeStore.Entities;
 using ShoeStore.Entities;
+using ShoeStore.Repositories;
 
-internal class ManufacturerRepository : IManufacturerRepository
+namespace ShoeStore.Repositories.Implementations
 {
-    public void CreateManufacturer(Manufacturer manufacturer) { }
-    public void DeleteManufacturer(int id) { }
-    public void UpdateManufacturer(Manufacturer manufacturer) { }
-    public IEnumerable<Manufacturer> ReadManufacturers() => [];
-
-    public Manufacturer ReadManufacturerById(int id)
+    internal class ManufacturerRepository : IManufacturerRepository
     {
-        return Manufacturer.CreateEntity(0, string.Empty);
+        public void CreateManufacturer(Manufacturer manufacturer) { }
+        public void DeleteManufacturer(int id) { }
+        public void UpdateManufacturer(Manufacturer manufacturer) { }
+        public IEnumerable<Manufacturer> ReadManufacturers() => [];
+
+        public Manufacturer ReadManufacturerById(int id)
+        {
+            return Manufacturer.CreateEntity(0, string.Empty);
+        }
     }
 }

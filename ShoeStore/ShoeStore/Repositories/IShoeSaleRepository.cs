@@ -1,5 +1,6 @@
-﻿using ShoeStore.Entities;
 using ShoeStore.Entities;
+
+namespace ShoeStore.Repositories;
 
 public interface IShoeSaleRepository
 {

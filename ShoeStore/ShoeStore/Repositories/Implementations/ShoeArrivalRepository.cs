@@ -1,13 +1,16 @@
-﻿using ShoeStore.Entities;
 using ShoeStore.Entities;
+using ShoeStore.Repositories;
 
-internal class ShoeArrivalRepository : IShoeArrivalRepository
+namespace ShoeStore.Repositories.Implementations
 {
-    public void CreateShoeArrival(ShoeArrival shoeArrival) { }
-    public void DeleteShoeArrival(int id) { }
-
-    public IEnumerable<ShoeArrival> ReadShoeArrivals(DateTime? dateFrom = null, DateTime? dateTo = null, int? employeeId = null, int? shoeId = null)
+    internal class ShoeArrivalRepository : IShoeArrivalRepository
     {
-        return [];
+        public void CreateShoeArrival(ShoeArrival shoeArrival) { }
+        public void DeleteShoeArrival(int id) { }
+
+        public IEnumerable<ShoeArrival> ReadShoeArrivals(DateTime? dateFrom = null, DateTime? dateTo = null, int? employeeId = null, int? shoeId = null)
+        {
+            return [];
+        }
     }
 }

@@ -1,12 +1,15 @@
-﻿using ShoeStore.Entities;
 using ShoeStore.Entities;
+using ShoeStore.Repositories;
 
-internal class ShoeSaleRepository : IShoeSaleRepository
+namespace ShoeStore.Repositories.Implementations
 {
-    public void CreateShoeSale(ShoeSale shoeSale) { }
-
-    public IEnumerable<ShoeSale> ReadShoeSales(DateTime? dateFrom = null, DateTime? dateTo = null, int? employeeId = null, int? shoeId = null)
+    internal class ShoeSaleRepository : IShoeSaleRepository
     {
-        return [];
+        public void CreateShoeSale(ShoeSale shoeSale) { }
+
+        public IEnumerable<ShoeSale> ReadShoeSales(DateTime? dateFrom = null, DateTime? dateTo = null, int? employeeId = null, int? shoeId = null)
+        {
+            return [];
+        }
     }
 }

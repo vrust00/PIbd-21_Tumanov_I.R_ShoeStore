@@ -1,17 +1,19 @@
-﻿using ShoeStore.Entities;
-using ShoeStore.Entities.Enums;
 using ShoeStore.Entities;
 using ShoeStore.Entities.Enums;
+using ShoeStore.Repositories;
 
-internal class ShoeRepository : IShoeRepository
+namespace ShoeStore.Repositories.Implementations
 {
-    public void CreateShoe(Shoe shoe) { }
-    public void DeleteShoe(int id) { }
-    public void UpdateShoe(Shoe shoe) { }
-    public IEnumerable<Shoe> ReadShoes() => [];
-
-    public Shoe ReadShoeById(int id)
+    internal class ShoeRepository : IShoeRepository
     {
-        return Shoe.CreateEntity(0, 0, string.Empty, 0, ShoeCategory.None);
+        public void CreateShoe(Shoe shoe) { }
+        public void DeleteShoe(int id) { }
+        public void UpdateShoe(Shoe shoe) { }
+        public IEnumerable<Shoe> ReadShoes() => [];
+
+        public Shoe ReadShoeById(int id)
+        {
+            return Shoe.CreateEntity(0, 0, string.Empty, 0, ShoeCategory.None);
+        }
     }
 }
