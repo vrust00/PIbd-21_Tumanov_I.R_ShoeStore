@@ -1,6 +1,9 @@
+﻿using System.ComponentModel;
 using ShoeStore.Entities;
 using ShoeStore.Entities.Enums;
 using ShoeStore.Repositories;
+
+using System.Windows.Forms;
 
 namespace ShoeStore.Forms
 {
@@ -10,8 +13,11 @@ namespace ShoeStore.Forms
         private readonly IManufacturerRepository _manufacturerRepository;
         private int? _shoeId;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Browsable(false)]
         public int Id
         {
+            get => _shoeId ?? 0;
             set
             {
                 var shoe = _shoeRepository.ReadShoeById(value);
@@ -21,7 +27,10 @@ namespace ShoeStore.Forms
                 numericUpDownPrice.Value = shoe.Price;
                 comboBoxManufacturer.SelectedValue = shoe.ManufacturerId;
 
-                foreach (int i in checkedListBoxCategory.Items.Cast<object>().Select((item, index) => new { item, index }).Where(x => shoe.Category.HasFlag((ShoeCategory)checkedListBoxCategory.Items[x.index])).Select(x => x.index))
+                foreach (int i in checkedListBoxCategory.Items.Cast<object>()
+                    .Select((item, index) => new { item, index })
+                    .Where(x => shoe.Category.HasFlag((ShoeCategory)checkedListBoxCategory.Items[x.index]))
+                    .Select(x => x.index))
                 {
                     checkedListBoxCategory.SetItemChecked(i, true);
                 }
@@ -40,7 +49,8 @@ namespace ShoeStore.Forms
             comboBoxManufacturer.DisplayMember = "Name";
             comboBoxManufacturer.ValueMember = "Id";
 
-            var categories = Enum.GetValues<ShoeCategory>().Where(c => c != ShoeCategory.None).ToArray();
+            var categories = Enum.GetValues<ShoeCategory>()
+                .Where(c => c != ShoeCategory.None).ToArray();
             foreach (var cat in categories)
             {
                 checkedListBoxCategory.Items.Add(cat);
@@ -88,3 +98,4 @@ namespace ShoeStore.Forms
         }
     }
 }
+

@@ -1,4 +1,4 @@
-using ShoeStore.Entities;
+﻿using ShoeStore.Entities;
 using ShoeStore.Repositories;
 
 namespace ShoeStore.Forms
@@ -70,3 +70,4 @@ namespace ShoeStore.Forms
         }
     }
 }
+

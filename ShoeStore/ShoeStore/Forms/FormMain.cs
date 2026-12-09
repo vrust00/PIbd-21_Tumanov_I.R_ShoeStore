@@ -1,4 +1,4 @@
-using Unity;
+﻿using Unity;
 
 namespace ShoeStore.Forms
 {
@@ -62,9 +62,29 @@ namespace ShoeStore.Forms
 
         private void ShoeSalesToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            OpenDialog<FormShoeSales>();
+        }
+
+        private void DirectoriesReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenDialog<FormDirectoriesReport>();
+        }
+
+        private void ShoeMovementReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenDialog<FormShoeMovementReport>();
+        }
+
+        private void SalesChartReportToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenDialog<FormSalesChartReport>();
+        }
+
+        private void OpenDialog<TForm>() where TForm : Form
+        {
             try
             {
-                _container.Resolve<FormShoeSales>().ShowDialog();
+                _container.Resolve<TForm>().ShowDialog();
             }
             catch (Exception ex)
             {

@@ -1,5 +1,6 @@
 ﻿using ShoeStore.Entities;
 using ShoeStore.Repositories;
+using System.ComponentModel;
 
 using System.Windows.Forms;
 
@@ -10,6 +11,8 @@ namespace ShoeStore.Forms
         private readonly IManufacturerRepository _manufacturerRepository;
         private int? _manufacturerId;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Browsable(false)]
         public int Id
         {
             get => _manufacturerId ?? 0;
