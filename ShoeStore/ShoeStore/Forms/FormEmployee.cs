@@ -1,3 +1,4 @@
+﻿using System.ComponentModel;
 using ShoeStore.Entities;
 using ShoeStore.Entities.Enums;
 using ShoeStore.Repositories;
@@ -9,8 +10,11 @@ namespace ShoeStore.Forms
         private readonly IEmployeeRepository _employeeRepository;
         private int? _employeeId;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Browsable(false)]
         public int Id
         {
+            get => _employeeId ?? 0;
             set
             {
                 var employee = _employeeRepository.ReadEmployeeById(value);
@@ -65,3 +69,4 @@ namespace ShoeStore.Forms
         }
     }
 }
+

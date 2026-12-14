@@ -1,4 +1,4 @@
-using Unity;
+﻿using Unity;
 using ShoeStore.Repositories;
 
 namespace ShoeStore.Forms
@@ -45,10 +45,18 @@ namespace ShoeStore.Forms
 
             if (MessageBox.Show("Удалить запись?", "Удаление", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
-                int id = Convert.ToInt32(dataGridViewData.SelectedRows[0].Cells["Id"].Value);
-                _shoeArrivalRepository.DeleteShoeArrival(id);
-                LoadList();
+                try
+                {
+                    int id = Convert.ToInt32(dataGridViewData.SelectedRows[0].Cells["Id"].Value);
+                    _shoeArrivalRepository.DeleteShoeArrival(id);
+                    LoadList();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Ошибка при удалении поступления: " + ex.Message, "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
     }
 }
+

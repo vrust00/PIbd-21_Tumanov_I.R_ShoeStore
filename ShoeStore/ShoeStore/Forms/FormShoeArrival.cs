@@ -1,4 +1,4 @@
-using ShoeStore.Entities;
+﻿using ShoeStore.Entities;
 using ShoeStore.Repositories;
 
 namespace ShoeStore.Forms
@@ -39,20 +39,27 @@ namespace ShoeStore.Forms
                 return;
             }
 
-            var items = new List<ShoeArrivalItem>();
+            var rawItems = new List<(int ShoeId, int Size, int Count)>();
             foreach (DataGridViewRow row in dataGridViewItems.Rows)
             {
-                if (row.IsNewRow) continue;
-                if (row.Cells["ColumnShoe"].Value == null) continue;
+                if (row.IsNewRow || row.Cells["ColumnShoe"].Value == null) continue;
 
                 int shoeId = Convert.ToInt32(row.Cells["ColumnShoe"].Value);
-                int size = Convert.ToInt32(row.Cells["ColumnSize"].Value ?? 0);
-                int count = Convert.ToInt32(row.Cells["ColumnCount"].Value ?? 0);
+                if (!int.TryParse(Convert.ToString(row.Cells["ColumnSize"].Value), out int size) ||
+                    !int.TryParse(Convert.ToString(row.Cells["ColumnCount"].Value), out int count))
+                {
+                    continue;
+                }
 
                 if (size <= 0 || count <= 0) continue;
 
-                items.Add(ShoeArrivalItem.CreateElement(0, shoeId, size, count));
+                rawItems.Add((shoeId, size, count));
             }
+
+            var items = rawItems
+                .GroupBy(x => new { x.ShoeId, x.Size })
+                .Select(g => ShoeArrivalItem.CreateElement(0, g.Key.ShoeId, g.Key.Size, g.Sum(x => x.Count)))
+                .ToList();
 
             if (items.Count == 0)
             {
@@ -75,3 +82,4 @@ namespace ShoeStore.Forms
         }
     }
 }
+

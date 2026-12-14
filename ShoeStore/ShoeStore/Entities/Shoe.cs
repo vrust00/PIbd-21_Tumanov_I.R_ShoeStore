@@ -1,14 +1,39 @@
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using ShoeStore.Entities.Enums;
 
 namespace ShoeStore.Entities
 {
     public class Shoe
     {
-        public int Id { get; private set; }
-        public int ManufacturerId { get; private set; }
-        public string Name { get; private set; } = string.Empty;
-        public decimal Price { get; private set; }
-        public ShoeCategory Category { get; private set; }
+        [Key]
+        public int Id { get; internal set; }
+
+        [ForeignKey(nameof(Manufacturer))]
+        [Column("manufacturer_id")]
+        public int ManufacturerId { get; internal set; }
+
+        [Required]
+        [Column("name")]
+        public string Name { get; internal set; } = string.Empty;
+
+        [Column("price", TypeName = "numeric(18,2)")]
+        public decimal Price { get; internal set; }
+
+        [Required]
+        public ShoeCategory Category { get; internal set; }
+
+        [Browsable(false)]
+        public Manufacturer? Manufacturer { get; internal set; }
+
+        [Browsable(false)]
+        public List<ShoeArrivalItem> ArrivalItems { get; internal set; } = [];
+
+        [Browsable(false)]
+        public List<ShoeSale> ShoeSales { get; internal set; } = [];
+
+        public Shoe() { }
 
         public static Shoe CreateEntity(int id, int manufacturerId, string name, decimal price, ShoeCategory category)
         {

@@ -26,6 +26,9 @@ namespace ShoeStore.Forms
             поступлениеТовараToolStripMenuItem = new ToolStripMenuItem();
             продажиToolStripMenuItem = new ToolStripMenuItem();
             отчетыToolStripMenuItem = new ToolStripMenuItem();
+            справочникиОтчетToolStripMenuItem = new ToolStripMenuItem();
+            движениеОбувиОтчетToolStripMenuItem = new ToolStripMenuItem();
+            диаграммаПродажОтчетToolStripMenuItem = new ToolStripMenuItem();
             menuStripMain.SuspendLayout();
             SuspendLayout();
             // 
@@ -89,9 +92,31 @@ namespace ShoeStore.Forms
             // 
             // отчетыToolStripMenuItem
             // 
+            отчетыToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { справочникиОтчетToolStripMenuItem, движениеОбувиОтчетToolStripMenuItem, диаграммаПродажОтчетToolStripMenuItem });
             отчетыToolStripMenuItem.Name = "отчетыToolStripMenuItem";
             отчетыToolStripMenuItem.Size = new Size(73, 24);
             отчетыToolStripMenuItem.Text = "Отчеты";
+            // 
+            // справочникиОтчетToolStripMenuItem
+            // 
+            справочникиОтчетToolStripMenuItem.Name = "справочникиОтчетToolStripMenuItem";
+            справочникиОтчетToolStripMenuItem.Size = new Size(255, 26);
+            справочникиОтчетToolStripMenuItem.Text = "Справочники (Word)";
+            справочникиОтчетToolStripMenuItem.Click += DirectoriesReportToolStripMenuItem_Click;
+            // 
+            // движениеОбувиОтчетToolStripMenuItem
+            // 
+            движениеОбувиОтчетToolStripMenuItem.Name = "движениеОбувиОтчетToolStripMenuItem";
+            движениеОбувиОтчетToolStripMenuItem.Size = new Size(255, 26);
+            движениеОбувиОтчетToolStripMenuItem.Text = "Движение обуви (Excel)";
+            движениеОбувиОтчетToolStripMenuItem.Click += ShoeMovementReportToolStripMenuItem_Click;
+            // 
+            // диаграммаПродажОтчетToolStripMenuItem
+            // 
+            диаграммаПродажОтчетToolStripMenuItem.Name = "диаграммаПродажОтчетToolStripMenuItem";
+            диаграммаПродажОтчетToolStripMenuItem.Size = new Size(255, 26);
+            диаграммаПродажОтчетToolStripMenuItem.Text = "Диаграмма продаж (PDF)";
+            диаграммаПродажОтчетToolStripMenuItem.Click += SalesChartReportToolStripMenuItem_Click;
             // 
             // FormMain
             // 
@@ -120,5 +145,8 @@ namespace ShoeStore.Forms
         private ToolStripMenuItem поступлениеТовараToolStripMenuItem;
         private ToolStripMenuItem продажиToolStripMenuItem;
         private ToolStripMenuItem отчетыToolStripMenuItem;
+        private ToolStripMenuItem справочникиОтчетToolStripMenuItem;
+        private ToolStripMenuItem движениеОбувиОтчетToolStripMenuItem;
+        private ToolStripMenuItem диаграммаПродажОтчетToolStripMenuItem;
     }
 }
