@@ -1,17 +1,32 @@
+using Unity;
+using Unity.Lifetime;
+using ShoeStore.Repositories;
+using ShoeStore.Repositories.Implementations;
+using ShoeStore.Forms;
+
 namespace ShoeStore
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+            Application.Run(CreateContainer().Resolve<FormMain>());
+        }
+
+        private static IUnityContainer CreateContainer()
+        {
+            var container = new UnityContainer();
+
+            container.RegisterType<IManufacturerRepository, ManufacturerRepository>(new TransientLifetimeManager());
+            container.RegisterType<IShoeRepository, ShoeRepository>(new TransientLifetimeManager());
+            container.RegisterType<IEmployeeRepository, EmployeeRepository>(new TransientLifetimeManager());
+
+            container.RegisterType<IShoeArrivalRepository, ShoeArrivalRepository>(new TransientLifetimeManager());
+            container.RegisterType<IShoeSaleRepository, ShoeSaleRepository>(new TransientLifetimeManager());
+
+            return container;
         }
     }
 }
